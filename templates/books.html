@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Explore books · PageHarbor{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Find your next<br>great read.</h1>
+    <p>Discover the library's collection, borrow available titles, and keep track of what you're reading.</p>
+    <span class="sub">14-day loans · Free library account</span>
+  </div>
+  <div class="shelf-art" aria-hidden="true"><div class="shelf-book">Stories</div><div class="shelf-book">Discover</div><div class="shelf-book">Ideas</div><div class="shelf-book">Learn</div></div>
+</section>
+<div class="section-head">
+  <h2>Browse the collection</h2>
+  <span class="result-count">{{ books|length }} {{ 'title' if books|length == 1 else 'titles' }}</span>
+</div>
+<form method="get" action="{{ url_for('books') }}" class="searchbar" role="search">
+  <input type="search" name="q" class="field" placeholder="Search title, author or subject" value="{{ q }}" aria-label="Search books" maxlength="100">
+  <select name="category" aria-label="Filter by category">
+    <option value="">All categories</option>
+    {% for item in categories %}<option value="{{ item }}" {{ 'selected' if category == item }}>{{ item }}</option>{% endfor %}
+  </select>
+  <button class="btn" type="submit">Search</button>
+</form>
+{% if error %}
+  <div class="empty"><h2>Catalogue unavailable</h2><p>{{ error }}</p><a href="{{ url_for('books') }}" class="btn outline">Try again</a></div>
+{% elif books %}
+<div class="grid">
+  {% for book in books %}
+    <article class="book-card">
+      <div class="book-top">
+        <div class="cover {{ book.cover_theme }}" aria-hidden="true"><span class="cover-rule"></span><span class="cover-title">{{ book.title }}</span><span class="cover-author">{{ book.author }}</span></div>
+        <div>
+          <span class="tag">{{ book.category }}</span>
+          <h3 class="book-title">{{ book.title }}</h3>
+          <p class="author">{{ book.author }}</p>
+          <p class="summary">{{ book.summary }}</p>
+        </div>
+      </div>
+      <div class="book-bottom">
+        {% if book.available_copies > 0 %}
+          <span class="stock {{ 'low' if book.available_copies == 1 }}">{{ book.available_copies }} {{ 'copy' if book.available_copies == 1 else 'copies' }} available</span>
+          {% if session.get('token') %}
+            <form method="post" action="{{ url_for('checkout',book_id=book.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn small">Borrow</button></form>
+          {% else %}
+            <a href="{{ url_for('signin') }}" class="btn small outline">Sign in to borrow</a>
+          {% endif %}
+        {% else %}
+          <span class="stock off">On loan</span><button class="btn small" disabled>Unavailable</button>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
+</div>
+{% else %}
+  <div class="empty"><h2>No matching books</h2><p>Try a different title, author or category.</p><a class="btn outline" href="{{ url_for('books') }}">Clear filters</a></div>
+{% endif %}
+{% endblock %}

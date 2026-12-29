@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}My loans · PageHarbor{% endblock %}
+{% block content %}
+<h1 class="page-title">My loans</h1>
+<p class="page-desc">See your current loans, due dates and reading history.</p>
+{% if error %}
+  <div class="empty"><h2>Loans unavailable</h2><p>{{ error }}</p><a class="btn outline" href="{{ url_for('borrow') }}">Try again</a></div>
+{% elif loans %}
+  <div class="loans">
+    {% for loan in loans %}
+    <article class="loan">
+      <div><div class="loan-title">{{ loan.title }}</div><span class="loan-label">{{ loan.author }}</span></div>
+      <div><span class="loan-label">Borrowed</span><span class="loan-date">{{ loan.borrowed_at[:10] }}</span></div>
+      <div><span class="loan-label">{{ 'Returned' if loan.returned_at else 'Due date' }}</span><span class="loan-date">{{ loan.returned_at[:10] if loan.returned_at else loan.due_date }}</span></div>
+      <div>
+        {% if loan.returned_at %}<span class="loan-status returned">Returned</span>
+        {% else %}
+          <span class="loan-status {{ 'overdue' if loan.status == 'Overdue' }}">{{ loan.status }}</span>
+          <form method="post" action="{{ url_for('return_book',loan_id=loan.id) }}" style="margin-top:6px"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn outline small">Return book</button></form>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty"><h2>Your shelf is empty</h2><p>Find a book in the collection and borrow it to start your reading list.</p><a href="{{ url_for('books') }}" class="btn">Browse books</a></div>
+{% endif %}
+{% endblock %}

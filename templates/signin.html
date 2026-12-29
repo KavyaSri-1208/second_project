@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Sign in · PageHarbor{% endblock %}
+{% block content %}
+<div class="account-shell">
+  <aside class="account-side"><h1>Welcome back to your shelf.</h1><p>Borrow books and manage your reading list from your library account.</p></aside>
+  <section class="account-card">
+    <h2>Sign in</h2>
+    <form method="post" action="{{ url_for('signin') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="form-group"><label for="email">Email address</label><input id="email" name="email" class="field" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></div>
+      <div class="form-group"><label for="password">Password</label><input id="password" name="password" class="field" type="password" autocomplete="current-password" required maxlength="128" placeholder="Your password"></div>
+      <button class="btn full">Sign in</button>
+    </form>
+    <p class="account-switch">New to PageHarbor? <a href="{{ url_for('signup') }}">Create an account</a></p>
+  </section>
+</div>
+{% endblock %}
