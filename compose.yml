@@ -7,7 +7,9 @@ services:
     volumes:
       - mydata:/var/lib/mysql/
     networks:
-      - myapp
+      myapp:
+        aliases:
+          - db
     deploy:
       resources:
         reservations:
