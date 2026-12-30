@@ -1,7 +1,6 @@
 ---
 services:
   database:
-    container-name: db
     build: ./database
     ports:
       - "3306:3306"
@@ -18,7 +17,6 @@ services:
           cpus: "0.5"
           memory: 200M
   auth_service:
-    container-name: auth_service
     build: ./auth
     ports:
       - "5001:5001"
@@ -33,7 +31,6 @@ services:
           cpus: "0.5"
           memory: 200M
   book_service:
-    container-name: book_service
     build: ./book
     ports:
       - "5002:5002"
@@ -49,7 +46,6 @@ services:
           memory: 200M
 
   borrow_service:
-    container-name: borrow_service
     build: ./borrow
     ports:
       - "5003:5003"
@@ -64,7 +60,6 @@ services:
           cpus: "0.5"
           memory: 200M
   frontend:
-    container-name: frontend
     build: ./.
     ports:
       - "5000:5000"
@@ -80,6 +75,6 @@ services:
           memory: 200M
 networks:
   myapp:
-    driver: bridge
+    driver: overlay
 volumes:
   mydata:
