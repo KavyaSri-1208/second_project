@@ -1,7 +1,7 @@
 ---
 services:
   database:
-    build: ./database
+    image: kavyasri1208/lib:db
     ports:
       - "3306:3306"
     volumes:
@@ -17,7 +17,7 @@ services:
           cpus: "0.5"
           memory: 200M
   auth_service:
-    build: ./auth
+    image: kavyasri1208/lib:auth_service
     ports:
       - "5001:5001"
     networks:
@@ -31,7 +31,7 @@ services:
           cpus: "0.5"
           memory: 200M
   book_service:
-    build: ./book
+    image: kavyasri1208/lib:book_service
     ports:
       - "5002:5002"
     networks:
@@ -46,7 +46,7 @@ services:
           memory: 200M
 
   borrow_service:
-    build: ./borrow
+    image: kavyasri1208/lib:borrow_service
     ports:
       - "5003:5003"
     networks:
@@ -60,7 +60,7 @@ services:
           cpus: "0.5"
           memory: 200M
   frontend:
-    build: ./.
+    image: kavyasri1208/lib:frontend_service
     ports:
       - "5000:5000"
     networks:
