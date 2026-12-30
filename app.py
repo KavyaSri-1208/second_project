@@ -14,9 +14,9 @@ app.config.update(
     SESSION_COOKIE_SECURE=os.getenv("COOKIE_SECURE", "false").lower() == "true",
 )
 
-AUTH_URL = os.getenv("AUTH_SERVICE_URL", "http://127.0.0.1:5001").rstrip("/")
-BOOK_URL = os.getenv("BOOK_SERVICE_URL", "http://127.0.0.1:5002").rstrip("/")
-BORROW_URL = os.getenv("BORROW_SERVICE_URL", "http://127.0.0.1:5003").rstrip("/")
+AUTH_URL = "http://auth_service:5001"
+BOOK_URL = "http://book_service:5002"
+BORROW_URL = "http://borrow_service:5003"
 
 
 def service_call(method, base, path, *, authenticated=False, **kwargs):
